@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>SaneCite retraction census</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/water.css@2/out/light.css" />
+</head>
+<body>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/MrSaneApps/sanecite-retraction-census/main/.github/assets/banner.png" alt="SaneCite: the retraction census" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://doi.org/10.5281/zenodo.23358099"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.23358099.svg" alt="DOI 10.5281/zenodo.23358099"></a>
+  <a href="https://github.com/MrSaneApps/sanecite-retraction-census/blob/main/LICENSE"><img src="https://img.shields.io/badge/code-MIT-5CDBF2" alt="Code: MIT license"></a>
+  <a href="https://github.com/MrSaneApps/sanecite-retraction-census/blob/main/LICENSE-DATA"><img src="https://img.shields.io/badge/data-CC%20BY%204.0-5CDBF2" alt="Data: CC BY 4.0"></a>
+  <a href="https://orcid.org/0009-0001-0250-5446"><img src="https://img.shields.io/badge/ORCID-0009--0001--0250--5446-A6CE39?logo=orcid&logoColor=white" alt="ORCID"></a>
+  <a href="https://doi.org/10.31222/osf.io/uwqxa_v1"><img src="https://img.shields.io/badge/preprint-MetaArXiv-5CDBF2" alt="Preprint on MetaArXiv"></a>
+  <a href="https://sanecite.com"><img src="https://img.shields.io/badge/results-sanecite.com-5CDBF2" alt="Results at sanecite.com"></a>
+</p>
+
+<h1 id="sanecite">SaneCite</h1>
+<p>Bringing sanity to research.</p>
+<p>When a retracted paper is cited,
+<strong><!--f:census_p2.support_pct-->40.7%<!--/f--> of the time it is
+still cited as support.</strong> SaneCite checks a paper in three passes
+and publishes what it finds. This repository holds the code and data
+behind all of it, so anyone can run it again.</p>
+<ol type="1">
+<li><strong>Check the citations.</strong> Paste a DOI or a reference
+list at <a href="https://sanecite.com/checker">sanecite.com/checker</a>.
+It flags every retracted paper and says whether the retraction came
+before or after your paper. Free, no account.</li>
+<li><strong>Rerun the numbers.</strong> We recompute a paper's figures
+from its own data and code and report every number that changes.
+Example: the World Inequality Report 2018 prints world income growth per
+adult of 60%; its published code adjusts Middle East incomes for 1980 to
+1984 in a way the report does not document, and without that adjustment
+the figure is 53% (<a
+href="https://sanecite.com/saez-zucman-check#flag-41">the
+check</a>).</li>
+<li><strong>Test the conclusions.</strong> We ask whether the conclusion
+still follows. Example: Germany's sepsis guideline repeats a finding
+that depends on a retracted trial; take the trial out and the finding is
+no longer statistically significant (<a
+href="https://sanecite.com/stories#sepsis-guideline">the case</a>).</li>
+</ol>
+<p>Check 1 is live. Checks 2 and 3 run on request: write to <a
+href="mailto:hi@saneapps.com"><span>hi@saneapps.com</span></a> with the
+paper. The first full one is public: of the
+<!--f:szcheck.flags-->147<!--/f--> problems an anonymous AI audit listed
+in Saez and Zucman's research, we checked all
+<!--f:szcheck.flags-->147<!--/f--> and found that
+<!--f:szcheck.all_changes-->25<!--/f--> change a main result (<a
+href="https://sanecite.com/saez-zucman-check">the check</a>, code in <a
+href="https://github.com/MrSaneApps/sanecite-retraction-census/blob/main/stories/"><code>stories/</code></a>).</p>
+<h2 id="check-a-reference-list-in-10-seconds">Check a reference list in
+10 seconds</h2>
+<p>In the browser:</p>
+<ol type="1">
+<li>Open <a
+href="https://sanecite.com/checker">sanecite.com/checker</a>.</li>
+<li>Paste a DOI, PubMed ID or PMCID, or open "Or paste a reference list"
+and paste your references.</li>
+<li>Read the flags: each retracted reference, its retraction date and
+notice, and whether it was retracted before your paper came out.</li>
+</ol>
+<p>From a script (free, no key):</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="st">&quot;https://sanecite.com/api/check?q=10.1016/S0140-6736(18)31788-4&quot;</span></span></code></pre></div>
+<p>The checker reads references that have a DOI or a PubMed ID. A pasted
+list stays in your browser: only the DOIs and PubMed IDs found in it are
+sent. Bulk files, the flag format and the API are documented at <a
+href="https://sanecite.com/data">sanecite.com/data</a>.</p>
+<h2 id="the-census">The census</h2>
+<p>When a paper is retracted, other papers keep citing it. This
+repository counts those citations, reads them, and asks one question:
+does the citing paper still cite the retracted result as support?
+Everything is here: the method (published before the results), the code,
+every model answer and every label.</p>
+<p><strong>Read the preprint:</strong> <a
+href="https://doi.org/10.31222/osf.io/uwqxa_v1">doi:10.31222/osf.io/uwqxa_v1</a>
+(MetaArXiv, 27 Oct 2026). How to cite it is at the end of this page.</p>
+<h2 id="what-we-found">What we found</h2>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Figure</th>
+<th>What it counts</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td
+style="text-align: right;"><strong><!--f:census_p1_release.citations-->262,998<!--/f--></strong></td>
+<td>citations made after retraction, across the
+<!--f:census_p1_release.papers-->51,414<!--/f--> retracted papers
+checked (OpenAlex, <!--f:census_p1_release.openalex_date-->16 Oct
+2026<!--/f-->)</td>
+</tr>
+<tr class="even">
+<td
+style="text-align: right;"><strong><!--f:census_p1_release.cited_papers-->32,626<!--/f--></strong></td>
+<td>of those papers (<!--f:census_p1_release.cited_pct0-->63%<!--/f-->)
+were cited at least once after their retraction</td>
+</tr>
+<tr class="odd">
+<td
+style="text-align: right;"><strong><!--f:census_p2.read-->55,688<!--/f--></strong></td>
+<td>citations read in full text (22,553 retracted biomedical papers,
+open-access citing papers in Europe PMC)</td>
+</tr>
+<tr class="even">
+<td
+style="text-align: right;"><strong><!--f:census_p2.support_pct-->40.7%<!--/f--></strong></td>
+<td>of the citations judged (<!--f:census_p2.support-->21,037<!--/f-->
+of <!--f:census_p2.judged-->51,626<!--/f-->) are cited as support</td>
+</tr>
+<tr class="odd">
+<td
+style="text-align: right;"><strong><!--f:census_p2.aware_pct-->3.3%<!--/f--></strong></td>
+<td>are flagged as retracted or unreliable</td>
+</tr>
+</tbody>
+</table>
+<p align="center"><img src="https://raw.githubusercontent.com/MrSaneApps/sanecite-retraction-census/main/.github/assets/chart.png" alt="Share of citations cited as support: 43.6% one to two years after retraction, 39.1% at three to five years, 37.4% at six to ten years, 34.9% after eleven or more years. Share flagged as retracted or unreliable: 2.7%, 3.4%, 3.8% and 6.3%." width="100%"></p>
+
+<p><strong>How accurate is it?</strong></p>
+<ul>
+<li>The labels come from a panel of three AI models. On
+<!--f:census_p2.check_n-->150<!--/f--> citations labelled blind by a
+separate AI model (Claude), the panel caught
+<!--f:census_p2.corr_sens-->96.5%<!--/f--> of the supporting citations,
+with a false-positive rate of <!--f:census_p2.corr_fpr-->6.5%<!--/f-->.
+Adjusting for that error gives
+<!--f:census_p2.corr_rate-->38.1%<!--/f--> (95% CI
+<!--f:census_p2.corr_ci-->33.5-41.8%<!--/f-->).</li>
+<li>A citation-level audit of the
+<!--f:census_p1_release.citations-->262,998<!--/f--> (200 random draws,
+checked against each citing paper's own reference list) found about
+96.5% to be real citations. The rest were wrong links, retraction
+notices or duplicate records. So about 254,000 (247,000-260,000) are
+real citations.</li>
+<li>The human labelling round is designed and registered in <a
+href="https://github.com/MrSaneApps/sanecite-retraction-census/blob/main/human_labels/"><code>human_labels/</code></a>. It has not run
+yet.</li>
+<li>Every author named in our reports is written to before publication,
+and their replies are printed beside their entries. Terms and limits: <a
+href="https://sanecite.com/terms">sanecite.com/terms</a>.</li>
+</ul>
+<h2 id="support-this-work">Support this work</h2>
+<p>SaneCite is an independent research project. Today it sells nothing:
+no services, no data, no early or exclusive access. However the work is
+paid for later, results stay free to everyone on equal terms. Funding
+pays for experts to check the machine's calls and for the computing.</p>
+<ul>
+<li><strong>Give:</strong> <a
+href="https://sanecite.com/donate">sanecite.com/donate</a>, through
+Manifund or GitHub Sponsors.</li>
+<li><strong>Foundations and research funders:</strong> to fund the
+expert check or a check of specific papers, write to <a
+href="mailto:hi@saneapps.com"><span>hi@saneapps.com</span></a>. Funders
+do not choose what we find or see results early.</li>
+<li><strong>Free ways to help:</strong> cite the dataset, re-run the
+code, and <a
+href="https://github.com/MrSaneApps/sanecite-retraction-census/issues">open
+an issue</a> for any error you find. We correct mistakes in public.</li>
+</ul>
+<h2 id="whats-in-this-repository">What's in this repository</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Path</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://github.com/MrSaneApps/sanecite-retraction-census/blob/main/PROTOCOL.md"><code>PROTOCOL.md</code></a></td>
+<td>The analysis plan, registered before the final analysis, with every
+dated amendment</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/MrSaneApps/sanecite-retraction-census/blob/main/codebook.md"><code>codebook.md</code></a></td>
+<td>The questions the models answer and the rules that turn answers into
+labels</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/MrSaneApps/sanecite-retraction-census/blob/main/phase1/"><code>phase1/</code></a></td>
+<td>Phase 1: the count of citations made after retraction (Retraction
+Watch, Crossref, OpenAlex)</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/MrSaneApps/sanecite-retraction-census/blob/main/scripts/"><code>scripts/</code></a></td>
+<td>Phase 2: build the frame, extract citing passages, label them,
+analyse</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/MrSaneApps/sanecite-retraction-census/blob/main/data/"><code>data/</code></a></td>
+<td>The census: frame, every citing passage, each model's answer, final
+labels, results</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/MrSaneApps/sanecite-retraction-census/blob/main/validation/"><code>validation/</code></a></td>
+<td>Blind answer keys and scores for the model panel</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/MrSaneApps/sanecite-retraction-census/blob/main/human_labels/"><code>human_labels/</code></a></td>
+<td>The human labelling round: draw and instructions, scoring fixed in
+advance</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/MrSaneApps/sanecite-retraction-census/blob/main/lists/"><code>lists/</code></a></td>
+<td>The named Lists on sanecite.com and the charts: code, inputs and
+published files, with a re-run that rebuilds each file byte for byte
+(<code>lists/README.md</code>)</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/MrSaneApps/sanecite-retraction-census/blob/main/checker/"><code>checker/</code></a></td>
+<td>The citation-accuracy test of the checker (batches 6 and 7): plans,
+hash log, reads, scores (<code>checker/README.md</code>)</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/MrSaneApps/sanecite-retraction-census/blob/main/stories/"><code>stories/</code></a></td>
+<td>Code and data behind sanecite.com/stories, including the Saez-Zucman
+audit check (<code>stories/README.md</code>)</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/MrSaneApps/sanecite-retraction-census/blob/main/flags/"><code>flags/</code></a></td>
+<td>The census flags per citing paper and the open flag format, as
+sanecite.com/data serves them (<code>flags/README.md</code>)</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/MrSaneApps/sanecite-retraction-census/blob/main/models/"><code>models/</code></a></td>
+<td>Every model test, 13 to 31 Oct 2026
+(<code>models/README.md</code>)</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/MrSaneApps/sanecite-retraction-census/blob/main/EDITIONS.md"><code>EDITIONS.md</code></a></td>
+<td>The rule for re-runs with new models or prompts: a new edition,
+never mixed with an old one</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/MrSaneApps/sanecite-retraction-census/blob/main/errata/"><code>errata/</code></a></td>
+<td>The 20 Oct 2026 census correction as data: the wrong Retraction
+Watch records and the pairs they carry</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/MrSaneApps/sanecite-retraction-census/blob/main/MANIFEST.sha256"><code>MANIFEST.sha256</code></a></td>
+<td>Dated blocks of file hashes, added each time files are registered or
+changed</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reading the manifest.</strong> <code>MANIFEST.sha256</code>
+only grows: each dated block records the files registered or changed on
+that date, so older lines describe older versions.
+<code>python3 scripts/verify_manifest.py</code> checks every file
+against its latest hash and lists the earlier hashes as history.</p>
+<p><strong>Data files</strong> (<code>data/</code>):
+<code>stage1_papers.jsonl.gz</code> (the 22,553 retracted papers, with
+Retraction Watch reason, dates and later-citation counts),
+<code>stage2_v31.jsonl.gz</code> (every extracted citing passage),
+<code>stage3_{jev,clef,gemma}.jsonl.gz</code> (each model's answer per
+passage), <code>census_rows.jsonl.gz</code> (the label per citing pair),
+<code>citer_meta.jsonl.gz</code> (Europe PMC metadata for all
+<!--f:census_p2.later-->130,315<!--/f--> later citations),
+<code>paper_numbers.md</code> (every figure quoted) and the result
+files. Citing passages are short quotations from open-access papers,
+included so each label can be checked against its text; they stay under
+each source article's own license (see <code>LICENSE-DATA</code>). Hsiao
+and Schneider's data are not redistributed here (Illinois Data Bank,
+doi:10.13012/B2IDB-8255619_V2).</p>
+<h2 id="re-run-it">Re-run it</h2>
+<p>Re-create the published results from the released data (about a
+minute, no accounts needed):</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> work</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> f <span class="kw">in</span> data/<span class="pp">*</span>.gz<span class="kw">;</span> <span class="cf">do</span> <span class="fu">gunzip</span> <span class="at">-c</span> <span class="st">&quot;</span><span class="va">$f</span><span class="st">&quot;</span> <span class="op">&gt;</span> <span class="st">&quot;work/</span><span class="va">$(</span><span class="fu">basename</span> <span class="st">&quot;</span><span class="va">${f</span><span class="op">%</span>.gz<span class="va">}</span><span class="st">&quot;</span><span class="va">)</span><span class="st">&quot;</span><span class="kw">;</span> <span class="cf">done</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> validation/<span class="pp">*</span> work/</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="va">SANECITE_DATA</span><span class="op">=</span>work <span class="ex">python3</span> scripts/analyze_census.py</span></code></pre></div>
+<p><code>work/census_results.json</code> matches
+<code>data/census_results.json</code>. Other analyses are listed in
+<code>PROTOCOL.md</code>.</p>
+<ul>
+<li><strong>Phase 1 count:</strong> see <a
+href="https://github.com/MrSaneApps/sanecite-retraction-census/blob/main/phase1/README.md"><code>phase1/README.md</code></a>. It needs the
+Retraction Watch file from Crossref Labs and, for a full run, an
+OpenAlex API key.</li>
+<li><strong>Re-label citations with the models:</strong>
+<code>scripts/stage3_census.py</code> through
+<code>scripts/model_calls.py</code>. It needs a Cloudflare account
+(<code>CLOUDFLARE_API_TOKEN</code>,
+<code>CLOUDFLARE_ACCOUNT_ID</code>).</li>
+</ul>
+<h2 id="cite">Cite</h2>
+<p>Joseph, S. (2026). <em>SaneCite retraction census: post-retraction
+citations to 22,553 retracted biomedical papers (protocol, code and
+data)</em>. Zenodo. <a
+href="https://doi.org/10.5281/zenodo.23358099">https://doi.org/10.5281/zenodo.23358099</a></p>
+<p>This DOI always points to the latest version; each version also has
+its own DOI on Zenodo. GitHub's "Cite this repository" button uses <a
+href="https://github.com/MrSaneApps/sanecite-retraction-census/blob/main/CITATION.cff"><code>CITATION.cff</code></a>.</p>
+<p>The citation labels are also on Hugging Face for easy loading: <a
+href="https://huggingface.co/datasets/SaneCite/retraction-census">SaneCite/retraction-census</a>.
+It is a mirror; please cite the Zenodo record above.</p>
+<h2 id="history">History</h2>
+<ul>
+<li><strong>13 Oct 2026:</strong> protocol registered before the final
+analysis.</li>
+<li><strong>14 Oct 2026:</strong> census data released (amendment 3);
+human labelling scoring fixed before any answers exist (amendment
+4).</li>
+<li><strong>15 Oct 2026:</strong> rates reported as counts over totals
+to fix a rounding error (headline 40.7%, not 40.8%).</li>
+<li><strong>16 Oct 2026:</strong> all code released (amendment 5,
+version 1.1.0). The Phase 1 count now leaves out administrative
+retractions, the rule Phase 2 always used
+(<!--f:census_p1_release.citations-->262,998<!--/f-->, down from
+286,050).</li>
+<li><strong>20 Oct 2026:</strong> census correction (amendment 11
+repair). <!--f:census_p2.fix_removed-->12<!--/f--> citation pairs sat on
+Retraction Watch records whose identifier points to a different paper.
+Corrected counts: <!--f:census_p2.read_fix-->55,676<!--/f--> citations
+read, <!--f:census_p2.judged_fix-->51,614<!--/f--> judged,
+<!--f:census_p2.support_fix-->21,032<!--/f--> cited as support. The headline rates are unchanged (<!--f:census_p2.support_fix_pct-->40.7%<!--/f--> support, <!--f:census_p2.aware_fix_pct-->3.3%<!--/f--> flagged;
+
+AI-key corrected <!--f:census_p2.corr_rate-->38.1%<!--/f-->). A few
+subgroup rates move by about 0.1 point (first two years after retraction
+43.6% to 43.5%; flagged after ten years 6.3% to 6.4%). The counts above
+are the as-published ones; this note is the correction of record.
+<code>errata/wrong_records.csv</code> lists the records and pairs, each
+census row carries <code>wrong_record</code>, and
+<code>scripts/analyze_census.py</code> reports both sets of totals
+(<code>corrected_wrong_records</code>). The same check on all
+<!--f:census_p2_frame.frame_records-->22,553<!--/f--> frame records
+found <!--f:census_p2_frame.wrong_records-->70<!--/f--> wrong records
+with <!--f:census_p2_frame.wrong_later-->86<!--/f--> later citations,
+the <!--f:census_p2.fix_removed-->12<!--/f--> among them
+(<code>errata/README.md</code>). Without them the frame is
+<!--f:census_p2_frame.frame_papers-->22,483<!--/f--> papers,
+<!--f:census_p2_frame.cited_later-->15,992<!--/f--> of them cited in a
+later year, with <!--f:census_p2_frame.later-->130,229<!--/f--> later
+citations. The preprint (<a
+href="https://doi.org/10.31222/osf.io/uwqxa_v1">doi:10.31222/osf.io/uwqxa_v1</a>)
+uses this corrected frame, where the interval for the flagged share is
+<!--f:census_p2_frame.aware_ci-->2.7-4.2%<!--/f-->
+(<!--f:census_p2.aware_ci-->2.6-4.3%<!--/f--> as published). The title,
+the figures above and the data files keep the published frame.</li>
+<li><strong>20 Oct 2026:</strong> post-hoc check of the "reference list
+says retracted" flag (<code>scripts/reflist_marks.py</code>,
+<code>data/reflist_marks.json</code>; not in the registered protocol).
+The flag is set whenever "retract" appears in the citing paper's
+reference entry. On the 3,187 entries with a clear mark (a title prefix
+such as "RETRACTED:", or a retraction note), 41.5% (1,322) are cited as
+support, against 40.4% (1,465 of 3,628) for all flagged entries. The
+other 441 entries mention it in other formats (32.4% cited as
+support).</li>
+<li><strong>20 Oct 2026:</strong> post-hoc breakdown by Retraction Watch
+subject (<code>scripts/subject_breakdown.py</code>,
+<code>data/subject_breakdown.json</code>,
+<code>data/paper_subjects.csv</code>; not in the registered protocol).
+Each citation counts under every top-level subject its retracted paper
+carries. Support rates run from 31.4% (business and technology, 1,858
+citations) to 42.5% (basic life sciences, 37,031). Two notes on the
+registered field grouping (<code>groups.field_group</code>): its "other
+fields" group is any paper with a subject outside basic life and health
+sciences, often alongside them, not papers with neither; and its code
+pattern skips the "B/T" code, so the 82 citations to papers coded only
+B/T are in its "?" group. The registered figures are unchanged.</li>
+<li><strong>23 Oct 2026:</strong> the 20 Oct correction published as
+data (<code>errata/</code>); <code>scripts/stage_release.py</code> to
+stage the code and data of the named Lists and of the checker's accuracy
+test on release day; data licensed CC BY 4.0, code still MIT;
+<code>MANIFEST.sha256</code> given a block for every file changed since
+registration and a checker
+(<code>scripts/verify_manifest.py</code>).</li>
+<li><strong>9 Nov 2026:</strong> version 1.4.0, matching what
+sanecite.com published that day.
+<ul>
+<li>Accuracy test, batch 7 (<code>checker/</code>): the registered
+answer key (<code>records/PREREG_REFSET_B7_2026-10-31.md</code>, with
+internal names replaced as <code>checker/README.md</code> lists), the
+registered scorer and the result as the site serves it
+(<code>batch7-result.json</code>). Pooled with batch 6, blind AI reads
+found <!--f:stage3.pmajor_pct-->7.7%<!--/f-->
+(<!--f:stage3.p_major-->166<!--/f--> of the
+<!--f:stage3.p_judged-->2,156<!--/f--> citations they could judge; 95%
+CI <!--f:stage3.pmajor_ci-->6.6-8.9%<!--/f-->) that badly misreport the
+cited paper. In batch 7, <!--f:stage3.b7any_pct-->19.2%<!--/f--> have
+some error when a third read settles reader disagreements and
+<!--f:stage3.b7any23_pct-->15.7%<!--/f--> when a two-of-three vote does
+(<code>scripts/b7/two_of_three_20261109.py</code>). The readers were AI
+models.</li>
+<li>Economics pilot: <code>lists/data/econ-result.json</code> and
+<code>lists/charts-csv/econ.csv</code>, behind the new chart. Of
+<!--f:econ.judged-->231<!--/f--> judged citations to retracted economics
+papers, <!--f:econ.support_pct-->38.1%<!--/f--> cite them as support
+(95% CI <!--f:econ.support_ci-->32.1-44.5%<!--/f-->), against
+<!--f:econ.med_pct-->40.7%<!--/f--> in the biomedical census. The pilot's own code is not in this repository yet.
+</li>
+<li>Lists (<code>lists/</code>): staged again from the site. Retraction
+years now follow each notice's online date where it came before the
+print issue (<code>lists/data/list_corrections.json</code>), and the
+page code has the new section "Also written to, not ranked": the
+journals and authors just below the cut that were sent their findings
+and whose reply window has closed. That section's data holds our letters
+and their replies, so it stays private; the page shows it.
+<code>lists/rerun.py</code> also rebuilds the economics chart file.</li>
+<li>Stories (<code>stories/sz-check/</code>): our check of the anonymous
+AI audit of Saez and Zucman's research. Of the
+<!--f:szcheck.flags-->147<!--/f--> problems the audit says change a
+headline number, <!--f:szcheck.changes-->21<!--/f--> do. A
+pre-registered second pass graded the <!--f:szcheck.sp_n-->99<!--/f-->
+method choices first counted as disputed (<code>second-pass/</code>).
+The data, the PDF report and the page code are as the site serves
+them.</li>
+</ul></li>
+<li><strong>9 Nov 2026, afternoon:</strong> version 1.4.1, with the
+corrections sanecite.com published that afternoon.
+<ul>
+<li>First-online rule (Lists and flags): a citation now counts only if
+the citing paper first went online after the earliest dated sign of the
+retraction (the Retraction Watch date and the notice's dates in PubMed
+and Crossref, both known to the day). Before, a citing paper from a
+later year than the retraction counted, and a paper's year is its print
+issue, which can come months after it went online. We found
+<!--f:first_online.found-->302<!--/f--> such citations on the Lists and
+checked every date again in PubMed and Crossref;
+<!--f:first_online.held-->296<!--/f--> held up and are left out
+(<!--f:first_online.support-->145<!--/f--> cited as support,
+<!--f:first_online.passing-->148<!--/f--> in passing, <!--f:first_online.aware-->3<!--/f--> flagged as retracted). The papers and authors on the Lists do not change. Each
+
+citation left out is in <code>lists/data/list_corrections.json</code>
+with both dates and their sources; the rule is explained at <a
+href="https://sanecite.com/methods#dates">https://sanecite.com/methods#dates</a>.</li>
+<li>More full-text relabels (cited as support to flagged as retracted or
+unreliable), among them a 2022 review in Science Progress that left the
+retracted trial out of its analysis, and retraction years set by the
+notice's online date. Each is in
+<code>lists/data/list_corrections.json</code> with its source.</li>
+<li>Flags (<code>flags/</code>, new): the per-paper flag file and the
+open flag format, as sanecite.com/data serves them. After all of that
+day's corrections the census has
+<!--f:first_online.flags_after-->43,818<!--/f--> flags
+(<!--f:first_online.flags_before-->44,132<!--/f--> before).</li>
+<li>The Phase 2 census figures above stay as published. With the
+first-online rule, <!--f:census_p2b.dropped-->337<!--/f--> census
+citations would be left out, and
+<!--f:census_p2b.support_pct-->40.7%<!--/f--> of the
+<!--f:census_p2b.judged-->51,293<!--/f--> judged would still be cited as
+support (95% CI <!--f:census_p2b.support_ci-->39.9-41.4%<!--/f-->).</li>
+</ul></li>
+</ul>
+<h2 id="contact-and-license">Contact and license</h2>
+<p>Stephan Joseph, Georgia, USA · <a
+href="mailto:hi@saneapps.com"><span>hi@saneapps.com</span></a> · <a
+href="https://orcid.org/0009-0001-0250-5446">ORCID
+0009-0001-0250-5446</a> · <a
+href="https://sanecite.com">sanecite.com</a></p>
+<h2 id="how-to-cite">How to cite</h2>
+<p>The paper: Joseph S. "Retracted, still cited as support: a census of
+post-retraction citations to 22,483 retracted biomedical papers."
+MetaArXiv, 2026. <a
+href="https://doi.org/10.31222/osf.io/uwqxa_v1">https://doi.org/10.31222/osf.io/uwqxa_v1</a></p>
+<p>The data and code: cite the census release, <a
+href="https://doi.org/10.5281/zenodo.23358099">https://doi.org/10.5281/zenodo.23358099</a>
+(always the latest version; each version has its own DOI).
+<code>CITATION.cff</code> gives both.</p>
+<p>Code under the <a href="https://github.com/MrSaneApps/sanecite-retraction-census/blob/main/LICENSE">MIT license</a>. Data that SaneCite
+made (labels, counts, Lists, corrections) under <a
+href="https://github.com/MrSaneApps/sanecite-retraction-census/blob/main/LICENSE-DATA">CC BY 4.0</a>; quoted passages stay under each
+source article's license, and Retraction Watch records under the terms
+of Crossref and Retraction Watch. AI use: language models produce the
+labels, and Claude (Anthropic) wrote most of the code; see
+<code>PROTOCOL.md</code>.</p>
+<footer style="margin-top:3em;padding-top:1em;border-top:1px solid #ddd;font-size:.9em">
+<p><a href="https://github.com/MrSaneApps/sanecite-retraction-census">Source on GitHub</a> · Code: <a href="https://github.com/MrSaneApps/sanecite-retraction-census/blob/main/LICENSE">MIT</a> · Data: <a href="https://github.com/MrSaneApps/sanecite-retraction-census/blob/main/LICENSE-DATA">CC BY 4.0</a> · <a href="https://github.com/MrSaneApps/sanecite-retraction-census/blob/main/CODE_OF_CONDUCT.md">Code of Conduct</a> · <a href="https://sanecite.com">sanecite.com</a></p>
+<p>This site is powered by <a href="https://www.netlify.com">Netlify</a></p>
+</footer>
+</body>
+</html>

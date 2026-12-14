@@ -1,0 +1,5 @@
+# Netlify Open Source plan site for the census (static; no build step on Netlify).
+# Rebuild site/index.html locally with scripts/build_site.sh after README changes.
+[build]
+  publish = "site"
+  command = ""
