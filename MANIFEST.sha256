@@ -461,3 +461,12 @@ beb1c8bd0432e055926ebe0b019a0e64ea08da81f61b74f1a2923f94ed4c2af5  ./README.md
 # 2026-11-21T15:47Z phase1 lookup: each DOI batch is asked twice (is_retracted true, false) because OpenAlex now leaves pulled works out of plain lists (21 Nov 2026)
 e60d6e13ef7046339773c11f911af7b144ac36da29be2e9c7078c28ee568e420  ./phase1/02_openalex.py
 a49542344982d9fa4ac50bf58e48f108ddac9a5f1976327902fea10339eede6c  ./phase1/README.md
+# 2026-12-21T14:07Z Local Ollama reader and outstanding site files from 27cc913
+566073491b0f2a428b44b85b2ba5bb00da71fe87b888e23e2f2c27bfbf5b7d56  ./CODE_OF_CONDUCT.md
+bf6a569756d2fc58ad7809c4d3e4d19eaa647aeb0511ff869b3856c809027e77  ./README.md
+14321a63936b960c571f0501512c9e1d8ba66d2f03a4528438a1f0dd8eccc39e  ./netlify.toml
+e945fb3e2fc8b4b6fd080224390de8423f7756a3f06ee12061277f4ebf4074b0  ./scripts/build_site.sh
+c31e979d84eadcf76426cce7a01065f47e3eff1b4ee6dd48c5be9cc6371975f7  ./scripts/local_audit.py
+53bd06d0bc125107ec15d4ed666df37dd4f293ed42158c7e5b4442d443df15e8  ./scripts/test_local_audit.py
+1da3fc69f4c64ea2148ae682bd157ede4f1ab356c61f6cb761f2dde30d6586ae  ./site/footer.html
+3d90e61b8c7f3d505e7fd16d9c7f2dd0889797f4b6ebb8f636893863c20a25e8  ./site/index.html

@@ -142,8 +142,38 @@ SANECITE_DATA=work python3 scripts/analyze_census.py
 
 - **Phase 1 count:** see [`phase1/README.md`](phase1/README.md). It needs the Retraction Watch file from Crossref
   Labs and, for a full run, an OpenAlex API key.
-- **Re-label citations with the models:** `scripts/stage3_census.py` through `scripts/model_calls.py`. It needs a
+- **Re-label citations with the original hosted models:** `scripts/stage3_census.py` through `scripts/model_calls.py`. It needs a
   Cloudflare account (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`).
+
+### Audit citations locally with open weights
+
+Run the Stage 3 classification step on the released passages with Python 3.9+ and
+[Ollama](https://ollama.com/). Start Ollama, then run these commands from the repository root.
+
+```sh
+ollama pull qwen2.5:1.5b
+python3 scripts/local_audit.py --model qwen2.5:1.5b --limit 3
+```
+
+The first command downloads the weights. After that you can disconnect from the network.
+The runner talks only to Ollama at `127.0.0.1:11434`. It uses the Python standard library and needs no API key.
+To try another local GGUF chat model that supports structured output, use its exact tag from
+`ollama list`.
+
+The runner reads `data/stage2_v31.jsonl.gz` in order, skips notices and unsuccessful extractions,
+and sends the first three eligible contexts through the census prompt and [codebook](codebook.md).
+Use `--input` for another gzipped Stage 2 file. Without `--limit` it checks one context.
+
+Expect one JSON line per context on standard output. Find the passage by `pair_id` and zero-based
+`ctx`. The model supplies `stance`, `use` and a quote. SaneCite counts grouped references, applies
+the label rules and checks whether the normalized quote occurs in the passage (`quote_ok`).
+Check the judgment yourself even when the quote matches. Each row records the model digest,
+prompt hash, codebook version and date. A failed request, invalid answer or short input exits
+with an error. Discard partial output on failure.
+
+Keep these single-model results in a separate [edition](EDITIONS.md). The published census
+combines multiple readers. This check tests local inference and leaves the published results intact.
+Run `python3 scripts/test_local_audit.py` for offline regression tests.
 
 ## Cite
 
