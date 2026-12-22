@@ -88,7 +88,7 @@ SaneCite is an independent research project. Today it sells nothing: no services
 access. However the work is paid for later, results stay free to everyone on equal terms. Funding pays for experts to
 check the machine's calls and for the computing.
 
-- **Give:** [sanecite.com/donate](https://sanecite.com/donate), through Manifund or GitHub Sponsors.
+- **Give:** [GitHub Sponsors](https://github.com/sponsors/MrSaneApps) or [sanecite.com/donate](https://sanecite.com/donate). Gifts go to SaneApps LLC and fund SaneCite, Via Patrum and SaneApps development. You can choose one.
 - **Foundations and research funders:** to fund the expert check or a check of specific papers, write to
   [hi@saneapps.com](mailto:hi@saneapps.com). Funders do not choose what we find or see results early.
 - **Free ways to help:** cite the dataset, re-run the code, and
